@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="sot PyPI downloads: 21,195 in total">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="sot PyPI downloads: 22,642 in total">
 <text x="24.0" y="30.0" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">Downloads, all time</text>
-<text x="24.0" y="62.0" font-size="28" font-weight="600" fill="#f0f6fc" text-anchor="start">21,195</text>
+<text x="24.0" y="62.0" font-size="28" font-weight="600" fill="#f0f6fc" text-anchor="start">22,642</text>
 <text x="224.0" y="30.0" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">Last 30 days</text>
-<text x="224.0" y="62.0" font-size="28" font-weight="600" fill="#f0f6fc" text-anchor="start">1,134</text>
+<text x="224.0" y="62.0" font-size="28" font-weight="600" fill="#f0f6fc" text-anchor="start">1,439</text>
 <text x="424.0" y="30.0" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">Countries</text>
-<text x="424.0" y="62.0" font-size="28" font-weight="600" fill="#f0f6fc" text-anchor="start">89</text>
+<text x="424.0" y="62.0" font-size="28" font-weight="600" fill="#f0f6fc" text-anchor="start">90</text>
 <text x="24.0" y="100.0" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">Downloads per month</text>
 <line x1="56" x2="856" y1="300.0" y2="300.0" stroke="#3d444d" stroke-width="1"/>
 <text x="48.0" y="304.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="end">0</text>
@@ -16,80 +16,81 @@
 <text x="48.0" y="167.5" font-size="11" font-weight="400" fill="#6e7681" text-anchor="end">1.5k</text>
 <line x1="56" x2="856" y1="118.0" y2="118.0" stroke="#3d444d" stroke-width="1"/>
 <text x="48.0" y="122.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="end">2.0k</text>
-<path d="M60.7,300.0V222.2Q60.7,218.2 64.7,218.2H80.7Q84.7,218.2 84.7,222.2V300.0Z" fill="#3987e5"><title>Nov 2024: 899 downloads</title></path>
-<text x="72.7" y="318.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="middle">Nov 2024</text>
-<path d="M94.0,300.0V129.5Q94.0,125.5 98.0,125.5H114.0Q118.0,125.5 118.0,129.5V300.0Z" fill="#3987e5"><title>Dec 2024: 1,918 downloads</title></path>
-<text x="106.0" y="119.5" font-size="11" font-weight="400" fill="#f0f6fc" text-anchor="middle">1,918</text>
-<path d="M127.3,300.0V201.4Q127.3,197.4 131.3,197.4H147.3Q151.3,197.4 151.3,201.4V300.0Z" fill="#3987e5"><title>Jan 2025: 1,127 downloads</title></path>
-<text x="139.3" y="318.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="middle">Jan 2025</text>
-<path d="M160.7,300.0V260.6Q160.7,256.6 164.7,256.6H180.7Q184.7,256.6 184.7,260.6V300.0Z" fill="#3987e5"><title>Feb 2025: 477 downloads</title></path>
-<path d="M194.0,300.0V257.1Q194.0,253.1 198.0,253.1H214.0Q218.0,253.1 218.0,257.1V300.0Z" fill="#3987e5"><title>Mar 2025: 515 downloads</title></path>
-<path d="M227.3,300.0V230.1Q227.3,226.1 231.3,226.1H247.3Q251.3,226.1 251.3,230.1V300.0Z" fill="#3987e5"><title>Apr 2025: 812 downloads</title></path>
-<path d="M260.7,300.0V278.7Q260.7,274.7 264.7,274.7H280.7Q284.7,274.7 284.7,278.7V300.0Z" fill="#3987e5"><title>May 2025: 278 downloads</title></path>
-<path d="M294.0,300.0V212.0Q294.0,208.0 298.0,208.0H314.0Q318.0,208.0 318.0,212.0V300.0Z" fill="#3987e5"><title>Jun 2025: 1,011 downloads</title></path>
-<path d="M327.3,300.0V216.5Q327.3,212.5 331.3,212.5H347.3Q351.3,212.5 351.3,216.5V300.0Z" fill="#3987e5"><title>Jul 2025: 962 downloads</title></path>
-<text x="339.3" y="318.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="middle">Jul</text>
-<path d="M360.7,300.0V227.8Q360.7,223.8 364.7,223.8H380.7Q384.7,223.8 384.7,227.8V300.0Z" fill="#3987e5"><title>Aug 2025: 837 downloads</title></path>
-<path d="M394.0,300.0V238.7Q394.0,234.7 398.0,234.7H414.0Q418.0,234.7 418.0,238.7V300.0Z" fill="#3987e5"><title>Sep 2025: 718 downloads</title></path>
-<path d="M427.3,300.0V280.2Q427.3,276.2 431.3,276.2H447.3Q451.3,276.2 451.3,280.2V300.0Z" fill="#3987e5"><title>Oct 2025: 261 downloads</title></path>
-<path d="M460.7,300.0V181.9Q460.7,177.9 464.7,177.9H480.7Q484.7,177.9 484.7,181.9V300.0Z" fill="#3987e5"><title>Nov 2025: 1,342 downloads</title></path>
-<path d="M494.0,300.0V198.3Q494.0,194.3 498.0,194.3H514.0Q518.0,194.3 518.0,198.3V300.0Z" fill="#3987e5"><title>Dec 2025: 1,161 downloads</title></path>
-<path d="M527.3,300.0V145.0Q527.3,141.0 531.3,141.0H547.3Q551.3,141.0 551.3,145.0V300.0Z" fill="#3987e5"><title>Jan 2026: 1,747 downloads</title></path>
-<text x="539.3" y="318.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="middle">Jan 2026</text>
-<path d="M560.7,300.0V235.5Q560.7,231.5 564.7,231.5H580.7Q584.7,231.5 584.7,235.5V300.0Z" fill="#3987e5"><title>Feb 2026: 753 downloads</title></path>
-<path d="M594.0,300.0V263.2Q594.0,259.2 598.0,259.2H614.0Q618.0,259.2 618.0,263.2V300.0Z" fill="#3987e5"><title>Mar 2026: 448 downloads</title></path>
-<path d="M627.3,300.0V232.8Q627.3,228.8 631.3,228.8H647.3Q651.3,228.8 651.3,232.8V300.0Z" fill="#3987e5"><title>Apr 2026: 782 downloads</title></path>
-<path d="M660.7,300.0V250.1Q660.7,246.1 664.7,246.1H680.7Q684.7,246.1 684.7,250.1V300.0Z" fill="#3987e5"><title>May 2026: 592 downloads</title></path>
-<path d="M694.0,300.0V253.0Q694.0,249.0 698.0,249.0H714.0Q718.0,249.0 718.0,253.0V300.0Z" fill="#3987e5"><title>Jun 2026: 560 downloads</title></path>
-<path d="M727.3,300.0V260.4Q727.3,256.4 731.3,256.4H747.3Q751.3,256.4 751.3,260.4V300.0Z" fill="#3987e5"><title>Jul 2026: 479 downloads</title></path>
-<text x="739.3" y="318.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="middle">Jul</text>
-<path d="M760.7,300.0V144.8Q760.7,140.8 764.7,140.8H780.7Q784.7,140.8 784.7,144.8V300.0Z" fill="#3987e5"><title>Aug 2026: 1,749 downloads</title></path>
-<path d="M794.0,300.0V263.9Q794.0,259.9 798.0,259.9H814.0Q818.0,259.9 818.0,263.9V300.0Z" fill="#3987e5"><title>Sep 2026: 441 downloads</title></path>
-<path d="M827.3,300.0V189.2Q827.3,185.2 831.3,185.2H847.3Q851.3,185.2 851.3,189.2V300.0Z" fill="#3987e5"><title>Oct 2026: 1,262 downloads</title></path>
+<path d="M60.0,300.0V222.2Q60.0,218.2 64.0,218.2H80.0Q84.0,218.2 84.0,222.2V300.0Z" fill="#3987e5"><title>Nov 2024: 899 downloads</title></path>
+<text x="72.0" y="318.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="middle">Nov 2024</text>
+<path d="M92.0,300.0V129.5Q92.0,125.5 96.0,125.5H112.0Q116.0,125.5 116.0,129.5V300.0Z" fill="#3987e5"><title>Dec 2024: 1,918 downloads</title></path>
+<text x="104.0" y="119.5" font-size="11" font-weight="400" fill="#f0f6fc" text-anchor="middle">1,918</text>
+<path d="M124.0,300.0V201.4Q124.0,197.4 128.0,197.4H144.0Q148.0,197.4 148.0,201.4V300.0Z" fill="#3987e5"><title>Jan 2025: 1,127 downloads</title></path>
+<text x="136.0" y="318.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="middle">Jan 2025</text>
+<path d="M156.0,300.0V260.6Q156.0,256.6 160.0,256.6H176.0Q180.0,256.6 180.0,260.6V300.0Z" fill="#3987e5"><title>Feb 2025: 477 downloads</title></path>
+<path d="M188.0,300.0V257.1Q188.0,253.1 192.0,253.1H208.0Q212.0,253.1 212.0,257.1V300.0Z" fill="#3987e5"><title>Mar 2025: 515 downloads</title></path>
+<path d="M220.0,300.0V230.1Q220.0,226.1 224.0,226.1H240.0Q244.0,226.1 244.0,230.1V300.0Z" fill="#3987e5"><title>Apr 2025: 812 downloads</title></path>
+<path d="M252.0,300.0V278.7Q252.0,274.7 256.0,274.7H272.0Q276.0,274.7 276.0,278.7V300.0Z" fill="#3987e5"><title>May 2025: 278 downloads</title></path>
+<path d="M284.0,300.0V212.0Q284.0,208.0 288.0,208.0H304.0Q308.0,208.0 308.0,212.0V300.0Z" fill="#3987e5"><title>Jun 2025: 1,011 downloads</title></path>
+<path d="M316.0,300.0V216.5Q316.0,212.5 320.0,212.5H336.0Q340.0,212.5 340.0,216.5V300.0Z" fill="#3987e5"><title>Jul 2025: 962 downloads</title></path>
+<text x="328.0" y="318.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="middle">Jul</text>
+<path d="M348.0,300.0V227.8Q348.0,223.8 352.0,223.8H368.0Q372.0,223.8 372.0,227.8V300.0Z" fill="#3987e5"><title>Aug 2025: 837 downloads</title></path>
+<path d="M380.0,300.0V238.7Q380.0,234.7 384.0,234.7H400.0Q404.0,234.7 404.0,238.7V300.0Z" fill="#3987e5"><title>Sep 2025: 718 downloads</title></path>
+<path d="M412.0,300.0V280.2Q412.0,276.2 416.0,276.2H432.0Q436.0,276.2 436.0,280.2V300.0Z" fill="#3987e5"><title>Oct 2025: 261 downloads</title></path>
+<path d="M444.0,300.0V181.9Q444.0,177.9 448.0,177.9H464.0Q468.0,177.9 468.0,181.9V300.0Z" fill="#3987e5"><title>Nov 2025: 1,342 downloads</title></path>
+<path d="M476.0,300.0V198.3Q476.0,194.3 480.0,194.3H496.0Q500.0,194.3 500.0,198.3V300.0Z" fill="#3987e5"><title>Dec 2025: 1,161 downloads</title></path>
+<path d="M508.0,300.0V145.0Q508.0,141.0 512.0,141.0H528.0Q532.0,141.0 532.0,145.0V300.0Z" fill="#3987e5"><title>Jan 2026: 1,747 downloads</title></path>
+<text x="520.0" y="318.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="middle">Jan 2026</text>
+<path d="M540.0,300.0V235.5Q540.0,231.5 544.0,231.5H560.0Q564.0,231.5 564.0,235.5V300.0Z" fill="#3987e5"><title>Feb 2026: 753 downloads</title></path>
+<path d="M572.0,300.0V263.2Q572.0,259.2 576.0,259.2H592.0Q596.0,259.2 596.0,263.2V300.0Z" fill="#3987e5"><title>Mar 2026: 448 downloads</title></path>
+<path d="M604.0,300.0V232.8Q604.0,228.8 608.0,228.8H624.0Q628.0,228.8 628.0,232.8V300.0Z" fill="#3987e5"><title>Apr 2026: 782 downloads</title></path>
+<path d="M636.0,300.0V250.1Q636.0,246.1 640.0,246.1H656.0Q660.0,246.1 660.0,250.1V300.0Z" fill="#3987e5"><title>May 2026: 592 downloads</title></path>
+<path d="M668.0,300.0V253.0Q668.0,249.0 672.0,249.0H688.0Q692.0,249.0 692.0,253.0V300.0Z" fill="#3987e5"><title>Jun 2026: 560 downloads</title></path>
+<path d="M700.0,300.0V260.4Q700.0,256.4 704.0,256.4H720.0Q724.0,256.4 724.0,260.4V300.0Z" fill="#3987e5"><title>Jul 2026: 479 downloads</title></path>
+<text x="712.0" y="318.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="middle">Jul</text>
+<path d="M732.0,300.0V144.8Q732.0,140.8 736.0,140.8H752.0Q756.0,140.8 756.0,144.8V300.0Z" fill="#3987e5"><title>Aug 2026: 1,749 downloads</title></path>
+<path d="M764.0,300.0V263.9Q764.0,259.9 768.0,259.9H784.0Q788.0,259.9 788.0,263.9V300.0Z" fill="#3987e5"><title>Sep 2026: 441 downloads</title></path>
+<path d="M796.0,300.0V189.2Q796.0,185.2 800.0,185.2H816.0Q820.0,185.2 820.0,189.2V300.0Z" fill="#3987e5"><title>Oct 2026: 1,262 downloads</title></path>
+<path d="M828.0,300.0V179.7Q828.0,175.7 832.0,175.7H848.0Q852.0,175.7 852.0,179.7V300.0Z" fill="#3987e5"><title>Nov 2026: 1,366 downloads</title></path>
 <text x="24.0" y="356.0" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">Platform</text>
 <text x="24.0" y="382.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Linux</text>
-<path d="M116.0,372.0H232.0Q236.0,372.0 236.0,376.0V380.0Q236.0,384.0 232.0,384.0H116.0Z" fill="#3987e5"><title>Linux: 65.3%</title></path>
-<text x="280.0" y="382.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">65%</text>
+<path d="M116.0,372.0H232.0Q236.0,372.0 236.0,376.0V380.0Q236.0,384.0 232.0,384.0H116.0Z" fill="#3987e5"><title>Linux: 65.6%</title></path>
+<text x="280.0" y="382.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">66%</text>
 <text x="24.0" y="402.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">macOS</text>
-<path d="M116.0,392.0H166.3Q170.3,392.0 170.3,396.0V400.0Q170.3,404.0 166.3,404.0H116.0Z" fill="#3987e5"><title>macOS: 29.5%</title></path>
-<text x="280.0" y="402.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">30%</text>
+<path d="M116.0,392.0H165.6Q169.6,392.0 169.6,396.0V400.0Q169.6,404.0 165.6,404.0H116.0Z" fill="#3987e5"><title>macOS: 29.3%</title></path>
+<text x="280.0" y="402.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">29%</text>
 <text x="24.0" y="422.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Windows</text>
-<path d="M116.0,412.0H120.6Q124.6,412.0 124.6,416.0V420.0Q124.6,424.0 120.6,424.0H116.0Z" fill="#3987e5"><title>Windows: 4.7%</title></path>
+<path d="M116.0,412.0H120.4Q124.4,412.0 124.4,416.0V420.0Q124.4,424.0 120.4,424.0H116.0Z" fill="#3987e5"><title>Windows: 4.6%</title></path>
 <text x="280.0" y="422.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">5%</text>
 <text x="24.0" y="442.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Other</text>
 <path d="M116.0,432.0H116.0Q118.0,432.0 118.0,434.0V442.0Q118.0,444.0 116.0,444.0H116.0Z" fill="#3987e5"><title>Other: 0.5%</title></path>
 <text x="280.0" y="442.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">&lt;1%</text>
 <text x="312.0" y="356.0" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">Python</text>
 <text x="312.0" y="382.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">3.13</text>
-<path d="M404.0,372.0H520.0Q524.0,372.0 524.0,376.0V380.0Q524.0,384.0 520.0,384.0H404.0Z" fill="#3987e5"><title>3.13: 25.2%</title></path>
+<path d="M404.0,372.0H520.0Q524.0,372.0 524.0,376.0V380.0Q524.0,384.0 520.0,384.0H404.0Z" fill="#3987e5"><title>3.13: 24.7%</title></path>
 <text x="568.0" y="382.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">25%</text>
 <text x="312.0" y="402.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">3.14</text>
-<path d="M404.0,392.0H512.6Q516.6,392.0 516.6,396.0V400.0Q516.6,404.0 512.6,404.0H404.0Z" fill="#3987e5"><title>3.14: 23.6%</title></path>
+<path d="M404.0,392.0H514.3Q518.3,392.0 518.3,396.0V400.0Q518.3,404.0 514.3,404.0H404.0Z" fill="#3987e5"><title>3.14: 23.5%</title></path>
 <text x="568.0" y="402.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">24%</text>
 <text x="312.0" y="422.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">3.12</text>
-<path d="M404.0,412.0H484.2Q488.2,412.0 488.2,416.0V420.0Q488.2,424.0 484.2,424.0H404.0Z" fill="#3987e5"><title>3.12: 17.6%</title></path>
+<path d="M404.0,412.0H485.3Q489.3,412.0 489.3,416.0V420.0Q489.3,424.0 485.3,424.0H404.0Z" fill="#3987e5"><title>3.12: 17.6%</title></path>
 <text x="568.0" y="422.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">18%</text>
-<text x="312.0" y="442.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">3.11</text>
-<path d="M404.0,432.0H456.3Q460.3,432.0 460.3,436.0V440.0Q460.3,444.0 456.3,444.0H404.0Z" fill="#3987e5"><title>3.11: 11.8%</title></path>
+<text x="312.0" y="442.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">3.10</text>
+<path d="M404.0,432.0H459.2Q463.2,432.0 463.2,436.0V440.0Q463.2,444.0 459.2,444.0H404.0Z" fill="#3987e5"><title>3.10: 12.2%</title></path>
 <text x="568.0" y="442.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">12%</text>
 <text x="312.0" y="462.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Other</text>
-<path d="M404.0,452.0H504.0Q508.0,452.0 508.0,456.0V460.0Q508.0,464.0 504.0,464.0H404.0Z" fill="#3987e5"><title>Other: 21.8%</title></path>
+<path d="M404.0,452.0H506.7Q510.7,452.0 510.7,456.0V460.0Q510.7,464.0 506.7,464.0H404.0Z" fill="#3987e5"><title>Other: 22.0%</title></path>
 <text x="568.0" y="462.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">22%</text>
 <text x="600.0" y="356.0" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">Top countries</text>
 <text x="600.0" y="382.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">United States</text>
-<path d="M692.0,372.0H808.0Q812.0,372.0 812.0,376.0V380.0Q812.0,384.0 808.0,384.0H692.0Z" fill="#3987e5"><title>United States: 52.7%</title></path>
-<text x="856.0" y="382.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">53%</text>
+<path d="M692.0,372.0H808.0Q812.0,372.0 812.0,376.0V380.0Q812.0,384.0 808.0,384.0H692.0Z" fill="#3987e5"><title>United States: 52.0%</title></path>
+<text x="856.0" y="382.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">52%</text>
 <text x="600.0" y="402.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">China</text>
-<path d="M692.0,392.0H705.9Q709.9,392.0 709.9,396.0V400.0Q709.9,404.0 705.9,404.0H692.0Z" fill="#3987e5"><title>China: 7.8%</title></path>
+<path d="M692.0,392.0H707.3Q711.3,392.0 711.3,396.0V400.0Q711.3,404.0 707.3,404.0H692.0Z" fill="#3987e5"><title>China: 8.3%</title></path>
 <text x="856.0" y="402.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">8%</text>
 <text x="600.0" y="422.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Germany</text>
-<path d="M692.0,412.0H698.6Q702.6,412.0 702.6,416.0V420.0Q702.6,424.0 698.6,424.0H692.0Z" fill="#3987e5"><title>Germany: 4.6%</title></path>
+<path d="M692.0,412.0H698.5Q702.5,412.0 702.5,416.0V420.0Q702.5,424.0 698.5,424.0H692.0Z" fill="#3987e5"><title>Germany: 4.5%</title></path>
 <text x="856.0" y="422.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">5%</text>
 <text x="600.0" y="442.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Singapore</text>
-<path d="M692.0,432.0H696.6Q700.6,432.0 700.6,436.0V440.0Q700.6,444.0 696.6,444.0H692.0Z" fill="#3987e5"><title>Singapore: 3.8%</title></path>
+<path d="M692.0,432.0H696.4Q700.4,432.0 700.4,436.0V440.0Q700.4,444.0 696.4,444.0H692.0Z" fill="#3987e5"><title>Singapore: 3.7%</title></path>
 <text x="856.0" y="442.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">4%</text>
 <text x="600.0" y="462.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Other</text>
-<path d="M692.0,452.0H758.9Q762.9,452.0 762.9,456.0V460.0Q762.9,464.0 758.9,464.0H692.0Z" fill="#3987e5"><title>Other: 31.1%</title></path>
+<path d="M692.0,452.0H760.7Q764.7,452.0 764.7,456.0V460.0Q764.7,464.0 760.7,464.0H692.0Z" fill="#3987e5"><title>Other: 31.5%</title></path>
 <text x="856.0" y="462.0" font-size="12" font-weight="400" fill="#f0f6fc" text-anchor="end">31%</text>
-<text x="24.0" y="490.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="start">Platform and Python count the installs that report them (pip, uv…); mirrors don't. Data: ClickPy, 05 Nov 2026.</text>
+<text x="24.0" y="490.0" font-size="11" font-weight="400" fill="#6e7681" text-anchor="start">Platform and Python count the installs that report them (pip, uv…); mirrors don't. Data: ClickPy, 05 Dec 2026.</text>
 </svg>
