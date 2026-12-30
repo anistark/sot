@@ -98,7 +98,7 @@ def get_volume_info() -> List[Dict]:
                     "disk_id": disk_id,
                     "partitions": [],
                     "total_size": 0,
-                    "total_used": 0,
+                    "used": {},
                     "total_free": 0,
                 }
 
@@ -107,12 +107,13 @@ def get_volume_info() -> List[Dict]:
             # Track the largest total (all volumes report same total in APFS)
             if usage.total > disks_dict[disk_id]["total_size"]:
                 disks_dict[disk_id]["total_size"] = usage.total
-            # Sum all volumes' used space (each volume has unique data)
-            disks_dict[disk_id]["total_used"] += usage.used
+            # Each volume has unique data, but one mounted twice (btrfs subvolumes,
+            # bind mounts) is the same data, so keep used space per device
+            disks_dict[disk_id]["used"][partition.device] = usage.used
             # Track free space (shared across all volumes in APFS, so just keep the latest)
             disks_dict[disk_id]["total_free"] = usage.free
 
-        except (PermissionError, FileNotFoundError):
+        except OSError:  # no permission, unmounted meanwhile, or a dead network mount
             continue
 
     # Now create volumes from disks
@@ -138,7 +139,7 @@ def get_volume_info() -> List[Dict]:
 
         # Calculate aggregate usage percentage
         total_size = disk_data["total_size"]
-        total_used = disk_data["total_used"]
+        total_used = sum(disk_data["used"].values())
         usage_percent = (total_used / total_size * 100) if total_size > 0 else 0
 
         volume = {

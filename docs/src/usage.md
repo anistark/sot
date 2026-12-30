@@ -18,6 +18,7 @@ window: usage
 | [`sot clean`](/commands/clean/) | Find and remove caches, logs, temp files and build output |
 | [`sot update`](/commands/update/) | Move to the newest minor or patch release of your major version |
 | `sot upgrade` | Move to the newest release, major versions included |
+| [`sot --json`](/commands/#json-output) | Current metrics as JSON, then exits: for scripts, cron and CI |
 | [`sot --keys`](/keys/) | List every key binding and its id |
 | [`sot --config-path`](/configuration/) | Show where the config file lives, with a commented template |
 

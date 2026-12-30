@@ -73,6 +73,7 @@ uvx pypi-attestations verify pypi --repository https://github.com/anistark/sot p
 | `sot clean` | Find and remove caches, logs, temp files and build output |
 | `sot update` | Move to the newest minor or patch release of your major version |
 | `sot upgrade` | Move to the newest release, major versions included |
+| `sot --json` | Current metrics as JSON, then exits: for scripts, cron and CI |
 | `sot --keys` | List every key binding and its id |
 | `sot --config-path` | Show where the config file lives, with a commented template |
 
@@ -122,6 +123,22 @@ You can also click the tabs in the header. Each view keeps its selection, sort a
 | `r` | Refresh |
 | `Ctrl+P` | Command palette |
 | `q` | Quit |
+
+## `sot --json`
+
+Prints what the overview shows as one JSON document and exits, for scripts, cron and CI. It takes about two seconds, because CPU load and transfer rates are measured over one second.
+
+```sh
+sot --json | jq .cpu.percent                                    # one number
+sot --json | jq -r '.disks[] | select(.percent > 90) | .name'   # disks that are almost full
+sot --json | jq -c . >> metrics.jsonl                           # one line per run, from cron
+sot --json --net en0 --disk /                                   # only that interface and disk
+```
+
+- Sizes are in bytes, rates in bytes per second, and anything your machine doesn't report is `null`
+- Process command lines are left out, since they can hold passwords. Hostname, IP addresses and user names are included, so check before you share the output
+- Errors go to stderr with a non-zero exit code, so stdout is either JSON or empty
+- `schema_version` goes up when a field is renamed, removed or changes meaning; new fields can appear at any time
 
 ## `sot info`
 
