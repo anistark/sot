@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Build script to generate man page for sot using argparse-manpage."""
 
+import os
 import sys
 from pathlib import Path
+
+# argparse wraps the usage lines to the terminal; keep them the same everywhere,
+# or `just publish` finds a changed file and stops.
+os.environ["COLUMNS"] = "80"
 
 
 def build_manpage():
