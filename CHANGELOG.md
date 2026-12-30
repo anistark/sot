@@ -7,7 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+- **`sot --json`** - Prints current CPU, memory, GPU, disk, network, connection, process and battery metrics as one JSON document and exits, for scripts, cron and CI
+  - `--net` and `--disk` narrow it to one interface or disk
+
 ### Fixed
+- **Disks counted a filesystem mounted twice as used twice** - `sot disk` now adds it up once, for example `/` and `/home` on Fedora's default btrfs setup
+- **One unreachable mount stopped `sot disk`** - A dead network mount is now skipped
 - **ARM `.deb` and `.rpm` packages didn't start** - They contained x86-64 binaries; each package is now built on its own architecture
 - **`.deb` and `.rpm` packages needed Python 3.12 without saying so** - They now bring their own Python, so they also work on distros with another version, such as Debian 12, Ubuntu 22.04 and Rocky Linux 9
 - **`sot update` couldn't install the `.rpm` on current Fedora** - It now goes through `dnf`, since `rpm` refuses unsigned packages there

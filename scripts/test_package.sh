@@ -26,6 +26,7 @@ if ! grep -qF "$VERSION" <<<"$OUTPUT"; then
 fi
 sot info >/dev/null
 sot disk --list >/dev/null
+sot --json | /opt/sot/bin/python -m json.tool >/dev/null
 
 # `sot update` picks the package to download from this.
 FOUND=$(/opt/sot/bin/python -c \

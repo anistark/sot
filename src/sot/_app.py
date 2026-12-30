@@ -212,6 +212,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print current metrics as JSON and exit; --net and --disk narrow it",
+    )
+
+    parser.add_argument(
         "--config-path",
         action="store_true",
         help="Print where sot reads its config file from",
@@ -363,6 +369,16 @@ def run(argv=None):  # noqa: C901
         path = config_path()
         print(path if path.exists() else f"{path} (not created yet)\n\n{EXAMPLE}")
         return 0
+
+    # Before the config and theme: neither changes what the metrics say.
+    if args.json:
+        if args.command:
+            parser.error(f"--json doesn't work with '{args.command}'")
+        if args.disk == "__select__":
+            parser.error("--disk needs a mountpoint with --json")
+        from ._metrics import print_metrics
+
+        return print_metrics(args.net, args.disk)
 
     config = load_config()
     for warning in config.warnings:

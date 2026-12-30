@@ -75,6 +75,9 @@ Monitor system with root disk
 .B sot --theme cyberpunk
 Launch the TUI with the Cyberpunk 2077 inspired theme
 .TP
+.B sot --json
+Print current metrics as JSON and exit, for scripts, cron and CI
+.TP
 .B sot info
 Display comprehensive system information
 .TP

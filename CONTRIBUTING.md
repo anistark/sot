@@ -366,6 +366,7 @@ src/sot/
 ├── _config.py           # config.toml and the remembered theme
 ├── _theme.py            # SotTheme: colors, design, Textual theme, ThemedStream
 ├── _collectors.py       # shared data: ProcessSampler, listening ports, dev environments
+├── _metrics.py          # sot --json; bump SCHEMA_VERSION when a field changes or goes
 ├── styles/sot.tcss      # frames and theme-scoped CSS
 ├── tui/
 │   ├── app.py           # SotApp: one mode per view, drill-down, picker, keymap
