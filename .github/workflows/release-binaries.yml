@@ -6,6 +6,13 @@ on:
   workflow_call:
   release:
     types: [published]
+  # Build and test the packages when something they're made from changes.
+  pull_request:
+    paths:
+      - ".github/workflows/release-binaries.yml"
+      - "scripts/build_packages.sh"
+      - "scripts/test_package.sh"
+      - "pyproject.toml"
 
 defaults:
   run:
@@ -14,170 +21,81 @@ defaults:
 permissions: {}
 
 jobs:
-  build-deb:
+  build:
+    name: Build packages (${{ matrix.arch }})
+    # fpm only labels a package with an architecture. What's inside comes from
+    # the machine it's built on, so each one needs its own runner.
+    runs-on: ${{ matrix.runner }}
     permissions:
-      contents: write
-    name: Build .deb package
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: amd64
-            python-version: "3.12"
-          - arch: arm64
-            python-version: "3.12"
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Install Python via uv
-        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
-        with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Install build dependencies for DEB
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential ruby ruby-dev rubygems
-          sudo gem install --no-document fpm
-
-      - name: Build and package .deb
-        run: |
-          uv sync
-          # Generate man page before building
-          uv run python scripts/build_manpage.py
-          uv build --wheel
-          VERSION=${GITHUB_REF_NAME}
-          WHEEL=$(ls dist/sot-*.whl | head -1)
-
-          # Create virtualenv and install
-          python${{ matrix.python-version }} -m venv /tmp/sot-venv
-          /tmp/sot-venv/bin/pip install --upgrade pip
-          /tmp/sot-venv/bin/pip install "${WHEEL}"
-
-          # Create package structure
-          mkdir -p /tmp/package/opt/sot
-          mkdir -p /tmp/package/usr/bin
-          mkdir -p /tmp/package/usr/share/man/man1
-
-          # Copy virtualenv
-          cp -r /tmp/sot-venv/* /tmp/package/opt/sot/
-
-          # Create wrapper script
-          cat > /tmp/package/usr/bin/sot << 'EOF'
-          #!/bin/bash
-          exec /opt/sot/bin/python /opt/sot/bin/sot "$@"
-          EOF
-          chmod +x /tmp/package/usr/bin/sot
-
-          # Copy man page
-          cp man/sot.1 /tmp/package/usr/share/man/man1/
-
-          # Build .deb package
-          fpm -s dir -t deb \
-            -n sot \
-            -v "${VERSION}" \
-            -a ${{ matrix.arch }} \
-            --description "Command-line System Observation Tool" \
-            --url "https://github.com/anistark/sot" \
-            --license "MIT" \
-            --maintainer "Kumar Anirudha <sot@anirudha.dev>" \
-            -C /tmp/package \
-            opt usr
-
-          mv *.deb "sot-${VERSION}-${{ matrix.arch }}.deb" 2>/dev/null || true
-
-      - name: Upload .deb artifacts
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
-        with:
-          files: "*.deb"
-          draft: ${{ contains(github.ref_name, '-') }}
-          prerelease: ${{ contains(github.ref_name, '-') }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  build-rpm:
-    permissions:
-      contents: write
-    name: Build .rpm package
-    runs-on: ubuntu-latest
+      contents: read
     strategy:
       fail-fast: false
       matrix:
         include:
           - arch: x86_64
-            python-version: "3.12"
+            runner: ubuntu-24.04
           - arch: aarch64
-            python-version: "3.12"
+            runner: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Install Python via uv
-        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
         with:
-          python-version: ${{ matrix.python-version }}
+          enable-cache: false
 
-      - name: Install build dependencies for RPM
+      - name: Install fpm
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential ruby ruby-dev rubygems rpm
           sudo gem install --no-document fpm
 
-      - name: Build and package .rpm
+      - name: Build packages
         run: |
-          uv sync
-          # Generate man page before building
-          uv run python scripts/build_manpage.py
-          uv build --wheel
-          VERSION=${GITHUB_REF_NAME}
-          WHEEL=$(ls dist/sot-*.whl | head -1)
+          sudo install -d -o "$USER" /opt/sot
+          scripts/build_packages.sh
 
-          # Create virtualenv and install
-          python${{ matrix.python-version }} -m venv /tmp/sot-venv
-          /tmp/sot-venv/bin/pip install --upgrade pip
-          /tmp/sot-venv/bin/pip install "${WHEEL}"
+      - name: Test packages
+        run: |
+          test_on() {
+            docker run --rm -v "$PWD:/sot:ro" "$1" /sot/scripts/test_package.sh "/sot/$2"
+          }
+          for image in debian:12-slim ubuntu:22.04; do
+            test_on "$image" dist/*.deb
+          done
+          for image in fedora:latest rockylinux:9; do
+            test_on "$image" dist/*.rpm
+          done
 
-          # Create package structure
-          mkdir -p /tmp/package/opt/sot
-          mkdir -p /tmp/package/usr/bin
-          mkdir -p /tmp/package/usr/share/man/man1
-
-          # Copy virtualenv
-          cp -r /tmp/sot-venv/* /tmp/package/opt/sot/
-
-          # Create wrapper script
-          cat > /tmp/package/usr/bin/sot << 'EOF'
-          #!/bin/bash
-          exec /opt/sot/bin/python /opt/sot/bin/sot "$@"
-          EOF
-          chmod +x /tmp/package/usr/bin/sot
-
-          # Copy man page
-          cp man/sot.1 /tmp/package/usr/share/man/man1/
-
-          # Build .rpm package
-          fpm -s dir -t rpm \
-            -n sot \
-            -v "${VERSION}" \
-            -a ${{ matrix.arch }} \
-            --description "Command-line System Observation Tool" \
-            --url "https://github.com/anistark/sot" \
-            --license "MIT" \
-            --maintainer "Kumar Anirudha <sot@anirudha.dev>" \
-            -C /tmp/package \
-            opt usr
-
-          mv *.rpm "sot-${VERSION}-${{ matrix.arch }}.rpm" 2>/dev/null || true
-
-      - name: Upload .rpm artifacts
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          files: "*.rpm"
+          name: packages-${{ matrix.arch }}
+          path: |
+            dist/*.deb
+            dist/*.rpm
+          if-no-files-found: error
+
+  upload:
+    name: Upload to the release
+    # Only once every package has been installed and run.
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: packages-*
+          path: dist/
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        with:
+          files: |
+            dist/*.deb
+            dist/*.rpm
+          fail_on_unmatched_files: true
           draft: ${{ contains(github.ref_name, '-') }}
           prerelease: ${{ contains(github.ref_name, '-') }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

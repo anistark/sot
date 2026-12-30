@@ -33,7 +33,7 @@ Experimental. Download the package from the [releases page](https://github.com/a
 
 ```sh
 sudo dpkg -i sot-*.deb && sudo apt-get install -f    # Debian, Ubuntu
-sudo rpm -ivh sot-*.rpm                              # RHEL, CentOS, Fedora
+sudo dnf install ./sot-*.rpm                         # RHEL, CentOS, Fedora
 ```
 
 ## From source
