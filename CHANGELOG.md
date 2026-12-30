@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **ARM `.deb` and `.rpm` packages didn't start** - They contained x86-64 binaries; each package is now built on its own architecture
 - **`.deb` and `.rpm` packages needed Python 3.12 without saying so** - They now bring their own Python, so they also work on distros with another version, such as Debian 12, Ubuntu 22.04 and Rocky Linux 9
+- **`sot update` couldn't install the `.rpm` on current Fedora** - It now goes through `dnf`, since `rpm` refuses unsigned packages there
 
 ## [7.0.0](https://github.com/anistark/sot/releases/tag/v7.0.0) - 2026-11-09
 

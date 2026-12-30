@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import shutil
 import site
 import sys
 from dataclasses import dataclass
@@ -100,9 +101,16 @@ def upgrade_commands(install: Install, version: str, newest: bool) -> list[list[
         user = _in_user_site(install)
         return [[sys.executable, "-m", "pip", "install", *user, pin]]
 
-    tool = ["dpkg", "-i"] if install.manager == DEB else ["rpm", "-U"]
+    package = _package_name(install, version)
+    if install.manager == DEB:
+        command = ["dpkg", "-i", package]
+    elif shutil.which("dnf"):
+        # rpm 6 (Fedora) refuses unsigned packages, dnf takes them from a local file.
+        command = ["dnf", "-y", "install", f"./{package}"]
+    else:
+        command = ["rpm", "-U", package]
     sudo = [] if os.geteuid() == 0 else ["sudo"]
-    return [[*sudo, *tool, _package_name(install, version)]]
+    return [[*sudo, *command]]
 
 
 def _package_name(install: Install, version: str) -> str:

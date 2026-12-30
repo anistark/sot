@@ -203,6 +203,7 @@ def test_pip_stays_in_the_user_site(tmp_path, monkeypatch):
     ],
 )
 def test_packages_match_the_release_assets(monkeypatch, manager, machine, name, tool):
+    monkeypatch.setattr(installs.shutil, "which", lambda _: None)
     monkeypatch.setattr(installs.platform, "machine", lambda: machine)
     monkeypatch.setattr(installs.os, "geteuid", lambda: 1000, raising=False)
     found = Install(manager, Path("/opt/sot"))
@@ -211,6 +212,18 @@ def test_packages_match_the_release_assets(monkeypatch, manager, machine, name, 
         f"https://github.com/anistark/sot/releases/download/v6.4.0/{name}"
     )
     assert installs.upgrade_commands(found, "6.4.0", True) == [["sudo", *tool, name]]
+
+
+def test_rpm_goes_through_dnf_when_there_is_one(monkeypatch):
+    monkeypatch.setattr(installs.shutil, "which", lambda name: f"/usr/bin/{name}")
+    monkeypatch.setattr(installs.platform, "machine", lambda: "aarch64")
+    monkeypatch.setattr(installs.os, "geteuid", lambda: 0, raising=False)
+
+    commands = installs.upgrade_commands(
+        Install(installs.RPM, Path("/opt/sot")), "6.4.0", True
+    )
+
+    assert commands == [["dnf", "-y", "install", "./sot-v6.4.0-aarch64.rpm"]]
 
 
 def test_root_needs_no_sudo(monkeypatch):

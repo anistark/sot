@@ -8,10 +8,11 @@ set -euo pipefail
 
 PACKAGE=$1
 
-# Plain dpkg and rpm, so a dependency the distro is missing fails the install.
+# Without any repositories, so a dependency the distro is missing fails the
+# install. rpm 6 (Fedora) refuses unsigned packages, dnf takes local ones.
 case "$PACKAGE" in
   *.deb) MANAGER=deb; dpkg -i "$PACKAGE" ;;
-  *.rpm) MANAGER=rpm; rpm -i "$PACKAGE" ;;
+  *.rpm) MANAGER=rpm; dnf -y install --disablerepo='*' "$PACKAGE" ;;
   *) echo "❌ Not a .deb or .rpm: $PACKAGE" >&2; exit 1 ;;
 esac
 
