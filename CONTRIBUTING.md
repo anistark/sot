@@ -295,6 +295,17 @@ This will automatically update `pyproject.toml` and `uv.lock`.
 - Be more specific with development tool versions for consistency
 - Always test new dependencies across supported Python versions
 
+## 📦 DEB and RPM Packages
+
+`.github/workflows/release-binaries.yml` builds the packages on an x86-64 and an ARM runner, installs each one on Debian, Ubuntu, Fedora and Rocky Linux, and only then uploads them to the release. It also runs, without the upload, on pull requests that touch the packaging.
+
+- `scripts/build_packages.sh` builds both packages for the machine it runs on. They bundle their own Python in `/opt/sot/python`
+- `scripts/test_package.sh` installs a package, runs sot and removes it again. Run it in a container:
+
+```sh
+docker run --rm -v "$PWD:/sot:ro" debian:12-slim /sot/scripts/test_package.sh /sot/dist/sot-v7.0.0-arm64.deb
+```
+
 ## 📖 Man Page
 
 SOT includes a man page that is automatically generated from the argparse configuration using `argparse-manpage`.
