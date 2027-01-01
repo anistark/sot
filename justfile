@@ -126,7 +126,7 @@ publish: clean lint type test build-man
 	@echo "🏷️  Creating git tag for SOT version {{version}}..."
 	git tag -a "v{{version}}" -m "v{{version}}"
 	git push origin "v{{version}}"
-	@echo "✅ Pushed v{{version}}. Approve the 'pypi' deployment in GitHub Actions to publish:"
+	@echo "✅ Pushed v{{version}}. GitHub Actions now publishes it to PyPI, follow it here:"
 	@echo "   https://github.com/anistark/sot/actions/workflows/publish.yml"
 
 # Build and validate distributions without publishing

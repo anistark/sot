@@ -7,7 +7,8 @@ name: Publish
 # One-time setup:
 #   - PyPI > sot > Publishing: add a GitHub trusted publisher for
 #     anistark/sot, workflow `publish.yml`, environment `pypi`.
-#   - GitHub > Settings > Environments: create `pypi` with a required reviewer.
+#   - GitHub > Settings > Environments: create `pypi`. Without a required
+#     reviewer, a pushed tag publishes with no approval step.
 
 on:
   push:
