@@ -3,12 +3,13 @@
  * (Pagefind) inside the Eleventy run, so `eleventy` and `eleventy --serve` are
  * the only commands needed.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import tailwindcss from "@tailwindcss/postcss";
 import * as esbuild from "esbuild";
 import * as pagefind from "pagefind";
 import postcss from "postcss";
+import { REPO_ROOT } from "./data.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const production = () => process.env.ELEVENTY_RUN_MODE === "build";
@@ -35,6 +36,13 @@ export async function buildJs(outputDir: string): Promise<void> {
     sourcemap: production() ? false : "inline",
     logLevel: "warning",
   });
+}
+
+/** The README's demo, which lives outside docs/ (see the watch targets in eleventy.config.ts). */
+export async function copyDemo(outputDir: string): Promise<void> {
+  const to = path.join(outputDir, "assets/img/demo.gif");
+  await mkdir(path.dirname(to), { recursive: true });
+  await copyFile(path.join(REPO_ROOT, "images/demo.gif"), to);
 }
 
 export async function buildSearch(outputDir: string): Promise<void> {
