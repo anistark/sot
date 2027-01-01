@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-## [7.1.0](https://github.com/anistark/sot/releases/tag/v7.1.0) - 2026-12-31
+## [7.1.0](https://github.com/anistark/sot/releases/tag/v7.1.0) - 2027-01-02
 
 `sot --json` for scripts, and `.deb` and `.rpm` packages that work on ARM.
 
