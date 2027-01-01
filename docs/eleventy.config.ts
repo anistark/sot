@@ -1,8 +1,9 @@
+import path from "node:path";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import type UserConfig from "@11ty/eleventy/UserConfig";
-import { buildCss, buildJs, buildSearch } from "./config/assets.ts";
+import { buildCss, buildJs, buildSearch, copyDemo } from "./config/assets.ts";
 import { markSvg } from "./config/brand.ts";
-import { flatten, navData } from "./config/data.ts";
+import { REPO_ROOT, flatten, navData } from "./config/data.ts";
 import { buildImages } from "./config/images.ts";
 import { type DocPage, llmsFull, llmsTxt, pageMarkdown, plainText } from "./config/llms.ts";
 import { markdown } from "./config/markdown.ts";
@@ -66,7 +67,6 @@ export default function (eleventyConfig: UserConfig) {
   });
 
   eleventyConfig.addPassthroughCopy({
-    "../images/demo.gif": "assets/img/demo.gif",
     [`${FONTS}/roboto-mono-latin-wght-normal.woff2`]: "assets/fonts/roboto-mono-latin.woff2",
     [`${FONTS}/roboto-mono-latin-ext-wght-normal.woff2`]: "assets/fonts/roboto-mono-latin-ext.woff2",
     [`${FONTS}/roboto-mono-latin-wght-italic.woff2`]: "assets/fonts/roboto-mono-latin-italic.woff2",
@@ -74,8 +74,13 @@ export default function (eleventyConfig: UserConfig) {
 
   // CSS, the browser script and the icons are built here rather than by separate watchers.
   eleventyConfig.addWatchTarget("src/assets/");
-  eleventyConfig.addWatchTarget("../CHANGELOG.md");
-  eleventyConfig.on("eleventy.before", () => Promise.all([buildCss(OUTPUT), buildJs(OUTPUT), buildImages(OUTPUT)]));
+  // Full paths for files outside docs/: one "../" path, here or in the passthrough copies,
+  // makes Eleventy watch from the repository root and reload edited pages with old content.
+  eleventyConfig.addWatchTarget(path.join(REPO_ROOT, "CHANGELOG.md"));
+  eleventyConfig.addWatchTarget(path.join(REPO_ROOT, "images/demo.gif"));
+  eleventyConfig.on("eleventy.before", () =>
+    Promise.all([buildCss(OUTPUT), buildJs(OUTPUT), buildImages(OUTPUT), copyDemo(OUTPUT)]),
+  );
   eleventyConfig.on("eleventy.after", () => buildSearch(OUTPUT));
 
   eleventyConfig.addGlobalData("pathPrefix", pathPrefix);
