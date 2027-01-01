@@ -2,12 +2,30 @@
 """Build script to generate man page for sot using argparse-manpage."""
 
 import os
+import re
 import sys
 from pathlib import Path
 
 # argparse wraps the usage lines to the terminal; keep them the same everywhere,
 # or `just publish` finds a changed file and stops.
 os.environ["COLUMNS"] = "80"
+
+
+def release_year():
+    """Return the year of the newest release in the changelog.
+
+    Not today's year: the man page would then change every January, and
+    `just publish` would stop on the changed file.
+    """
+    changelog = Path(__file__).parent.parent / "CHANGELOG.md"
+    release = re.search(
+        r"^## \[[^\]]+\].* - (\d{4})-\d{2}-\d{2}$",
+        changelog.read_text(encoding="utf-8"),
+        re.MULTILINE,
+    )
+    if release is None:
+        raise ValueError(f"No dated release heading in {changelog}")
+    return release.group(1)
 
 
 def build_manpage():
@@ -23,7 +41,9 @@ def build_manpage():
     parser = build_parser()
 
     # Get version
-    from sot.__about__ import __current_year__, __version__
+    from sot.__about__ import __version__
+
+    year = release_year()
 
     # Create the man page
     manpage = Manpage(parser)
@@ -56,7 +76,7 @@ def build_manpage():
     manpage.manual_section = 1  # type: ignore[attr-defined]
     manpage.manual_title = "User Commands"  # type: ignore[attr-defined]
     manpage.author = "Kumar Anirudha <sot@anirudha.dev>"  # type: ignore[attr-defined]
-    manpage.date = f"2024-{__current_year__}"
+    manpage.date = f"2024-{year}"
 
     # Generate the man page content
     man_content = str(manpage)
@@ -355,7 +375,7 @@ General error (insufficient permissions, invalid arguments, etc.)
 Report bugs at: https://github.com/anistark/sot/issues
 
 .SH COPYRIGHT
-MIT License © 2024-{__current_year__} Kumar Anirudha
+MIT License © 2024-{year} Kumar Anirudha
 
 .SH AUTHOR
 Written by Kumar Anirudha.
